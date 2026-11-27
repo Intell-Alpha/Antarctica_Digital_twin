@@ -3299,7 +3299,9 @@ export function BharatiStationTwin({
               setActiveSystemId(null);
             }}
             onTriggerAction={(actionId, label) => {
-              console.log(`[BHARATI SCADA ACTUATION] Executed ${label} (${actionId}) in ${activeRoom.name}`);
+              if (process.env.NODE_ENV !== "production") {
+                console.info(`[BHARATI SCADA ACTUATION] Executed ${label} (${actionId}) in ${activeRoom.name}`);
+              }
               if (actionId === "ACTIVATE_BOILER_HEATING") {
                 toggleBoilerHeating();
               }

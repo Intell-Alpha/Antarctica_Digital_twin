@@ -2256,7 +2256,9 @@ export function MaitriStationTwin({
               setActiveSystemId(null);
             }}
             onTriggerAction={(actionId, label) => {
-              console.log(`[MAITRI SCADA ACTUATION] Executed ${label} (${actionId}) in ${activeRoom.name}`);
+              if (process.env.NODE_ENV !== "production") {
+                console.info(`[MAITRI SCADA ACTUATION] Executed ${label} (${actionId}) in ${activeRoom.name}`);
+              }
               if (actionId === "ACTIVATE_BOILER_HEATING") {
                 toggleBoilerHeating();
               }
