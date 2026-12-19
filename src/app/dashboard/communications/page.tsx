@@ -52,8 +52,14 @@ export default function CommunicationsDashboard() {
               <HardDrives size={24} className="text-[#0DB9D0]" />
             </div>
             <div className="mt-6">
-              <span className="text-4xl font-bold text-white tracking-tight">BUFFERING</span>
-              <p className="text-[#4A7A8E] mt-2 font-mono text-xs">Writing to local NVMe buffer due to degraded uplink.</p>
+              <span className="text-4xl font-bold text-white tracking-tight">
+                {data.status === "ONLINE" ? "SYNCING" : "BUFFERING"}
+              </span>
+              <p className="text-[#4A7A8E] mt-2 font-mono text-xs">
+                {data.status === "ONLINE"
+                  ? "Streaming telemetry to mainland collector."
+                  : "Writing to local NVMe buffer due to degraded uplink."}
+              </p>
             </div>
           </div>
         </div>
