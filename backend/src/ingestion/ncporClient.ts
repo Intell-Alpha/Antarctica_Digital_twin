@@ -1,15 +1,9 @@
-import https from "node:https";
 import {
   StationId,
   ENVIRONMENT_DATA,
   NcporSeriesPoint
 } from "../store/digitalTwinStore";
 import { logger } from "../utils/logger";
-
-// TLS Agent configured to tolerate certificate domain alias (e.g. *.ncpor.res.in vs data.ncaor.gov.in)
-const tlsAgent = new https.Agent({
-  rejectUnauthorized: false
-});
 
 export interface ParsedStationLiveResult {
   isLive: boolean;
@@ -77,8 +71,6 @@ export function fetchStationLiveTelemetry(
     for (const url of urls) {
       try {
         const res = await fetch(url, {
-          // @ts-ignore - native fetch supports node https agent via dispatcher or custom agent option
-          agent: tlsAgent,
           headers: {
             "User-Agent":
               "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AntarcticaDigitalTwinBackend/1.0",
