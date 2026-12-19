@@ -15,7 +15,7 @@ const parseResult = envSchema.safeParse(process.env);
 
 if (!parseResult.success) {
   console.error("❌ Invalid environment variables:");
-  parseResult.error.errors.forEach((err) => {
+  parseResult.error.issues.forEach((err) => {
     console.error(`  - ${err.path.join(".")}: ${err.message}`);
   });
   process.exit(1);
