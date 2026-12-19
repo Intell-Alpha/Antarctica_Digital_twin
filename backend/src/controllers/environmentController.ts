@@ -1,6 +1,7 @@
 import { Request, Response } from "express";
 import { StationId } from "../store/digitalTwinStore";
 import { getEnvironmentByStation } from "../repositories/environmentRepository";
+import { logger } from "../utils/logger";
 import {
   fetchStationLiveTelemetry,
   syncAllStationsLive,
@@ -64,9 +65,10 @@ export const syncEnvironmentLive = async (req: Request, res: Response) => {
       });
     }
   } catch (err: any) {
+    logger.error({ err }, "[Environment Sync Failed]");
     res.status(502).json({
       success: false,
-      message: `Failed to synchronize live AWS feed: ${err.message}`
+      message: "Failed to synchronize live AWS feed"
     });
   }
 };
