@@ -1,13 +1,14 @@
 import { Request, Response } from "express";
-import { StationId } from "../store/digitalTwinStore";
 import {
   BHARATI_HISTORICAL_METEOROLOGY,
   MAITRI_HISTORICAL_METEOROLOGY,
   generateSynthetic24hTimeSeries
 } from "../store/syntheticData";
+import { parseStationQuery } from "../utils/stationQuery";
 
 export const getSyntheticDatasets = (req: Request, res: Response) => {
-  const stationId = (req.query.station as string)?.toUpperCase() as StationId || "BHARATI";
+  const stationId = parseStationQuery(req.query.station, res);
+  if (!stationId) return;
 
   const historicalMeteorology =
     stationId === "BHARATI" ? BHARATI_HISTORICAL_METEOROLOGY : MAITRI_HISTORICAL_METEOROLOGY;
