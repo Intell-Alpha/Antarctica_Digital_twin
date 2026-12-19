@@ -40,13 +40,17 @@ class PolarAudioEngine {
 
   constructor() {
     if (typeof window !== "undefined") {
-      const savedMute = localStorage.getItem("antarctica_audio_muted");
-      if (savedMute !== null) {
-        this.isMuted = savedMute === "true";
-      }
-      const savedVol = localStorage.getItem("antarctica_audio_vol");
-      if (savedVol !== null) {
-        this.volumeLevel = parseFloat(savedVol) || 0.55;
+      try {
+        const savedMute = localStorage.getItem("antarctica_audio_muted");
+        if (savedMute !== null) {
+          this.isMuted = savedMute === "true";
+        }
+        const savedVol = localStorage.getItem("antarctica_audio_vol");
+        if (savedVol !== null) {
+          this.volumeLevel = parseFloat(savedVol) || 0.55;
+        }
+      } catch {
+        // Ignore storage errors in restricted environments
       }
     }
   }
@@ -281,7 +285,11 @@ class PolarAudioEngine {
       this.ctx.resume();
     }
     if (typeof window !== "undefined") {
-      localStorage.setItem("antarctica_audio_muted", String(this.isMuted));
+      try {
+        localStorage.setItem("antarctica_audio_muted", String(this.isMuted));
+      } catch {
+        // Ignore storage errors in restricted environments
+      }
     }
     this.updateParameters();
     return this.isMuted;
@@ -290,9 +298,25 @@ class PolarAudioEngine {
   public setVolume(volume: number) {
     this.volumeLevel = Math.max(0, Math.min(1, volume));
     if (typeof window !== "undefined") {
-      localStorage.setItem("antarctica_audio_vol", String(this.volumeLevel));
+      try {
+        localStorage.setItem("antarctica_audio_vol", String(this.volumeLevel));
+      } catch {
+        // Ignore storage errors in restricted environments
+      }
     }
     this.updateParameters();
+  }
+
+  public dispose() {
+    if (this.satcomInterval !== null) {
+      clearInterval(this.satcomInterval);
+      this.satcomInterval = null;
+    }
+    if (this.ctx) {
+      this.ctx.close().catch(() => {});
+      this.ctx = null;
+    }
+    this.isInitialized = false;
   }
 
   public setBlizzard(active: boolean) {

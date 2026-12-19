@@ -72,10 +72,24 @@ export function MissionReportModal({
     }
   };
 
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [isOpen, onClose]);
+
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 pointer-events-none flex items-center justify-center p-3 sm:p-6 bg-black/60 backdrop-blur-sm animate-in fade-in duration-200">
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label="NCPOR and ATCM Mission Readiness Briefing"
+      className="fixed inset-0 z-50 pointer-events-none flex items-center justify-center p-3 sm:p-6 bg-black/60 backdrop-blur-sm animate-in fade-in duration-200"
+    >
       <DraggablePanel className="w-full max-w-4xl max-h-[90vh]">
         <div className="w-full rounded-[2rem] bg-black/60 ring-1 ring-white/15 p-2 shadow-[0_30px_90px_rgba(0,0,0,0.95)] flex flex-col overflow-hidden">
           <div className="flex-1 rounded-[calc(2rem-0.5rem)] bg-[#040D1A]/98 border border-white/10 flex flex-col overflow-hidden text-[#EBF5FC]">
@@ -107,6 +121,7 @@ export function MissionReportModal({
               </button>
               <button
                 onClick={onClose}
+                aria-label="Close mission report"
                 className="p-1.5 rounded-xl text-[#7ABBD4] hover:text-white hover:bg-white/10 transition-colors"
               >
                 <X size={18} />
