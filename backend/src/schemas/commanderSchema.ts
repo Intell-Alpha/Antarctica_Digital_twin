@@ -11,19 +11,19 @@ export const commanderPayloadSchema = z.preprocess((data: any) => {
 }, z.object({
   query: z
     .string({
-      required_error: "query is required",
-      invalid_type_error: "query must be a string",
+      error: (iss) =>
+        iss.input === undefined ? "query is required" : "query must be a string",
     })
     .trim()
     .min(1, "query cannot be empty"),
   station: z
     .string({
-      invalid_type_error: "station must be a string",
+      error: "station must be a string",
     })
     .transform((val) => val.toUpperCase())
     .pipe(
       z.enum(["BHARATI", "MAITRI"], {
-        errorMap: () => ({ message: "station must be either 'BHARATI' or 'MAITRI'" }),
+        error: "station must be either 'BHARATI' or 'MAITRI'",
       })
     )
     .optional()

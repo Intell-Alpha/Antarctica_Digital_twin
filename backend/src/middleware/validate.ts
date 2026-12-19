@@ -1,5 +1,5 @@
 import { Request, Response, NextFunction } from "express";
-import { ZodSchema } from "zod";
+import { ZodType } from "zod";
 
 export interface ValidationErrorDetail {
   field: string;
@@ -15,7 +15,7 @@ export interface ValidationErrorResponse {
  * Generic Express middleware to validate incoming request bodies against a Zod schema.
  * Rejects invalid, malformed, or missing parameters with a clean 400 Bad Request and field-level details.
  */
-export const validate = (schema: ZodSchema) => {
+export const validate = (schema: ZodType) => {
   return (req: Request, res: Response, next: NextFunction) => {
     try {
       const result = schema.safeParse(req.body);

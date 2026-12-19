@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 export const StationIdEnum = z.enum(["BHARATI", "MAITRI"], {
-  errorMap: () => ({ message: "Station ID must be either 'BHARATI' or 'MAITRI'" }),
+  error: "Station ID must be either 'BHARATI' or 'MAITRI'",
 });
 
 export const simulationPayloadSchema = z.preprocess((data: any) => {
@@ -15,20 +15,24 @@ export const simulationPayloadSchema = z.preprocess((data: any) => {
 }, z.object({
   stationId: z
     .string({
-      required_error: "stationId is required",
-      invalid_type_error: "stationId must be a string",
+      error: (iss) =>
+        iss.input === undefined
+          ? "stationId is required"
+          : "stationId must be a string",
     })
     .transform((val) => val.toUpperCase())
     .pipe(StationIdEnum),
   scenarioId: z
     .string({
-      required_error: "scenarioId is required",
-      invalid_type_error: "scenarioId must be a string",
+      error: (iss) =>
+        iss.input === undefined
+          ? "scenarioId is required"
+          : "scenarioId must be a string",
     })
     .trim()
     .min(1, "scenarioId cannot be empty"),
   parameters: z
-    .record(z.any())
+    .record(z.string(), z.any())
     .optional()
     .default({}),
 }));
