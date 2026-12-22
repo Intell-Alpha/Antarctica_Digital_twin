@@ -83,6 +83,8 @@ export function ThemeSwitcher({ variant = "pill", showLabel = true, align = "aut
         }`}
         title={`Current Theme: ${themeMeta.name} — Click to switch`}
         aria-label="Change Display Theme"
+        aria-expanded={isOpen}
+        aria-haspopup="menu"
       >
         <div className="flex items-center gap-1.5">
           {getThemeIcon(theme)}

@@ -20,6 +20,7 @@ export function DashboardHeader({ onMenuClick }: DashboardHeaderProps) {
       <div className="flex items-center gap-3">
         <button
           onClick={onMenuClick}
+          aria-label="Open navigation menu"
           className="md:hidden p-2 text-muted hover:text-foreground hover:bg-white/[0.08] rounded-lg transition-colors"
         >
           <List size={20} />

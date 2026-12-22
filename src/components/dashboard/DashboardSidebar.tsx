@@ -70,6 +70,7 @@ export function DashboardSidebar({ isOpen = false, onClose }: DashboardSidebarPr
         {onClose && (
           <button
             onClick={onClose}
+            aria-label="Close navigation menu"
             className="md:hidden p-2 text-muted hover:text-foreground hover:bg-white/[0.08] rounded-lg transition-colors"
           >
             <X size={18} />

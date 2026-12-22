@@ -23,7 +23,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
       <DashboardSidebar isOpen={isSidebarOpen} onClose={() => setIsSidebarOpen(false)} />
 
       {/* MAIN CONTENT AREA */}
-      <main className="flex-1 relative overflow-hidden flex flex-col h-screen bg-theme-base md:ml-0">
+      <div className="flex-1 relative overflow-hidden flex flex-col h-screen bg-theme-base md:ml-0">
         {/* TOP HEADER */}
         <DashboardHeader onMenuClick={() => setIsSidebarOpen(true)} />
 
@@ -47,7 +47,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
         <div className="flex-1 overflow-y-auto z-10 p-6 sm:p-10 relative">
           {children}
         </div>
-      </main>
+      </div>
     </div>
   );
 }
