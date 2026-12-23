@@ -25,17 +25,12 @@ export interface NetworkContextType {
 const NetworkContext = createContext<NetworkContextType | undefined>(undefined);
 
 export function NetworkProvider({ children }: { children: React.ReactNode }) {
-  // Initialize with browser online state
-  const [isBrowserOffline, setIsBrowserOffline] = useState<boolean>(() => {
-    if (typeof navigator !== "undefined") {
-      return !navigator.onLine;
-    }
-    return false;
-  });
+  // Initialize with deterministic SSR-safe defaults; synced in useEffect on mount
+  const [isBrowserOffline, setIsBrowserOffline] = useState<boolean>(false);
 
   const [isBackendDown, setIsBackendDown] = useState<boolean>(false);
   const [isUsingCachedData, setIsUsingCachedData] = useState<boolean>(false);
-  const [lastOnlineAt, setLastOnlineAt] = useState<Date | null>(() => new Date());
+  const [lastOnlineAt, setLastOnlineAt] = useState<Date | null>(null);
   const [latencyMs, setLatencyMs] = useState<number>(0);
   const [isChecking, setIsChecking] = useState<boolean>(false);
 
