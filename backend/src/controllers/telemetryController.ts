@@ -1,9 +1,10 @@
 import { Request, Response } from "express";
-import { StationId } from "../store/digitalTwinStore";
 import { TelemetryGenerator } from "../services/telemetryGenerator";
+import { parseStationQuery } from "../utils/stationQuery";
 
 export const getTelemetry = (req: Request, res: Response) => {
-  const stationId = (req.query.station as string)?.toUpperCase() as StationId || "BHARATI";
+  const stationId = parseStationQuery(req.query.station, res);
+  if (!stationId) return;
   const snapshot = TelemetryGenerator.getLiveSnapshot(stationId);
 
   res.json({

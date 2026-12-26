@@ -7,8 +7,11 @@ import {
   getStationLiveFeed
 } from "../services/ncporLiveService";
 
+import { parseStationQuery } from "../utils/stationQuery";
+
 export const getEnvironment = (req: Request, res: Response) => {
-  const stationId = ((req.query.station as string)?.toUpperCase() as StationId) || "BHARATI";
+  const stationId = parseStationQuery(req.query.station, res);
+  if (!stationId) return;
   const telemetry = getEnvironmentByStation(stationId);
   const liveFeed = telemetry.liveFeed || getStationLiveFeed(stationId);
 
