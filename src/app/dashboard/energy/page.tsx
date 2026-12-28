@@ -63,7 +63,7 @@ export default function EnergyDashboard() {
           <div className="bezel-core p-6 h-full flex flex-col justify-between bg-gradient-to-br from-[#040A15] to-[#0A1A2E]">
             <span className="font-mono text-[10px] text-[#3A6A7A] uppercase tracking-widest">Renewable Share</span>
             <div className="flex items-baseline gap-2 mt-4">
-              <span className="text-4xl font-bold text-white">{data.renewablePct || "0.0"}</span>
+              <span className="text-4xl font-bold text-white">{data.renewableSharePct ?? "0.0"}</span>
               <span className="text-[#00D4A0] font-mono">%</span>
             </div>
             <div className="mt-4 text-[10px] text-[#4A7A8E] font-mono uppercase tracking-widest flex items-center gap-2">

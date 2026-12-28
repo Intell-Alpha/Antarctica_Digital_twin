@@ -73,7 +73,9 @@ export default function LogisticsDashboard() {
             </div>
             <div className="mt-4 text-[10px] text-[#4A7A8E] font-mono uppercase tracking-widest flex items-center justify-between">
               <div className="flex items-center gap-2"><ProvenanceBadge type="LIVE_SENSOR" /> Tank Level Monitor</div>
-              <span className="text-[#0DB9D0]">72% FULL</span>
+              <span className="text-[#0DB9D0]">
+                {Math.min(100, Math.max(0, Math.round((data.fuelReservesL / 400000) * 100)))}% FULL
+              </span>
             </div>
           </div>
         </div>
